@@ -49,7 +49,7 @@ Open the deployed URL in Chrome and choose **Add to Home Screen**. It launches f
 2. Go to [pwabuilder.com](https://www.pwabuilder.com), paste the URL and choose **Android**.
 3. Download the generated package and install the APK on the phone.
 
-When you update the app, bump the cache name in `sw.js` (for example `drive-v4` to `drive-v4`) so devices pick up the new version.
+When you update the app, bump the cache name in `sw.js` (for example `drive-v5` to `drive-v4`) so devices pick up the new version.
 
 ## Customising
 
@@ -81,4 +81,4 @@ If a permission was blocked, enable it in the phone's Settings under Apps, Drive
 
 ## License
 
-Its a Christmas present. Idgaf.
+Add the license of your choice.

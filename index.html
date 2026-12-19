@@ -40,7 +40,7 @@ input:focus{border-color:var(--a)}
 .btn.g{background:var(--s2);color:var(--t)}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 .chip{background:var(--s2);border:0;border-radius:30px;padding:14px 20px;font-size:17px}
-.map{flex:1;border-radius:16px;min-height:120px;background-color:#0f1822;background-image:repeating-linear-gradient(35deg,transparent 0 46px,#16222f 46px 49px),repeating-linear-gradient(-55deg,transparent 0 70px,#122030 70px 73px);position:relative;overflow:hidden}.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:invert(.92) hue-rotate(180deg) saturate(.65) brightness(.95)}
+.map{flex:1;border-radius:16px;min-height:120px;background-color:#0f1822;background-image:repeating-linear-gradient(35deg,transparent 0 46px,#16222f 46px 49px),repeating-linear-gradient(-55deg,transparent 0 70px,#122030 70px 73px);position:relative;overflow:hidden}.locbtn{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);padding:0 26px;white-space:nowrap}.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:invert(.92) hue-rotate(180deg) saturate(.65) brightness(.95)}
 .map i{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px;border-radius:50%;background:var(--a);box-shadow:0 0 0 8px #5aa9ff33,0 0 30px var(--a)}
 .list{display:flex;flex-direction:column;gap:10px;overflow:auto}
 .row{display:flex;align-items:center;gap:12px;background:var(--s2);border-radius:18px;padding:8px 10px 8px 20px}
@@ -110,9 +110,10 @@ let W=null;
 function weather(){if(!W)return;const f=x=>Math.round(S.unit=='F'?x*9/5+32:x)+'°',[i,t]=WC(W.current.weather_code);
  $('wNow').textContent=i+' '+f(W.current.temperature_2m);$('wTxt').textContent=t;$('wNow2').textContent=i+' '+f(W.current.temperature_2m);$('wTxt2').textContent=t+' · feels like '+f(W.current.apparent_temperature);
  $('days').innerHTML=W.daily.time.slice(0,5).map((d,k)=>`<div class="day"><small style="color:var(--m)">${new Date(d+'T12:00').toLocaleDateString([], {weekday:'short'})}</small><span>${WC(W.daily.weather_code[k])[0]}</span><b>${f(W.daily.temperature_2m_max[k])}</b><small style="color:var(--m)">${f(W.daily.temperature_2m_min[k])}</small></div>`).join('')}
-function setMap(la,lo){document.querySelectorAll('.map').forEach(m=>{m.innerHTML='<iframe title="Map" src="https://maps.google.com/maps?q='+la+','+lo+'&z=15&output=embed"></iframe>'})}
+function mapIdle(t){document.querySelectorAll('.map').forEach(m=>{m.innerHTML='<i></i><button class="btn locbtn" onclick="ask.location()">'+(t||'📍 Show my location')+'</button>'})}
+function setMap(la,lo){try{localStorage.setItem('drv.loc',JSON.stringify([la,lo]))}catch(e){}const d=.012;document.querySelectorAll('.map').forEach(m=>{m.innerHTML='<iframe title="Map" src="https://www.openstreetmap.org/export/embed.html?bbox='+[lo-d*1.6,la-d,lo+d*1.6,la+d].join('%2C')+'&layer=mapnik&marker='+la+'%2C'+lo+'"></iframe>'})}
 function loadWeather(){if(!navigator.geolocation){$('wTxt').textContent='Location unavailable';return}
- navigator.geolocation.getCurrentPosition(async p=>{setMap(p.coords.latitude,p.coords.longitude);try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${p.coords.latitude}&longitude=${p.coords.longitude}&current=temperature_2m,apparent_temperature,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto`);W=await r.json();weather()}catch(e){$('wTxt').textContent='Weather offline'}},()=>{$('wTxt').textContent='Allow location to see weather'},{timeout:10000})}
+ navigator.geolocation.getCurrentPosition(async p=>{setMap(p.coords.latitude,p.coords.longitude);try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${p.coords.latitude}&longitude=${p.coords.longitude}&current=temperature_2m,apparent_temperature,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto`);W=await r.json();weather()}catch(e){$('wTxt').textContent='Weather offline'}},()=>{$('wTxt').textContent='Allow location to see weather';if(!document.querySelector('.map iframe'))mapIdle('📍 Location blocked. Tap to retry')},{timeout:10000})}
 let WL=null,IP=null;
 async function wake(){try{if(S.awake=='1'){if(!WL||WL.released)WL=await navigator.wakeLock.request('screen')}else if(WL){await WL.release();WL=null}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake()});
@@ -130,6 +131,7 @@ function chime(){try{const c=new (window.AudioContext||window.webkitAudioContext
  const n=(f,t,d,v)=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,c.currentTime+t);g.gain.linearRampToValueAtTime(v,c.currentTime+t+.04);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+t+d);o.connect(g);g.connect(m);o.start(c.currentTime+t);o.stop(c.currentTime+t+d+.1)};
  n(392,0,.9,.12);n(587,.18,1,.12);n(784,.36,1.2,.12);[392,494,587,784].forEach(f=>n(f,1.2,1.5,.07));n(1175,1.2,1.4,.04)}catch(e){}}
 $('tap').onclick=()=>{$('splash').classList.add('go');if(S.snd=='1')chime();setTimeout(()=>$('splash').classList.add('out'),3400)};
+try{const L=JSON.parse(localStorage.getItem('drv.loc')||'null');L?setMap(L[0],L[1]):mapIdle()}catch(e){mapIdle()}
 accent();wake();tick();places();settings();loadWeather();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
