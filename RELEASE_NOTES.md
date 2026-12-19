@@ -1,3 +1,34 @@
+# Drive v1.3.0
+
+## Changed
+
+- **Fits any screen:** the whole interface now scales to the screen size and orientation. Home, Maps, Music and Weather fit without scrolling.
+- **Home grid:** always 6 spaces (3 by 2 in landscape, 2 by 3 in portrait). Card buttons and chips were tightened so they fit small cards.
+- **Settings:** split into General, Screen and Permissions tabs so each fits on one screen.
+- **Home screen editor:** compact two-column layout in landscape.
+- Park my car buttons are now **Park** and **Find**.
+
+## Notes
+
+- Long lists (saved places, contacts, and the editor in portrait) scroll inside their own card when they run out of room.
+
+---
+
+# Drive v1.2.0
+
+## New
+
+- **Live location on the map:** the position dot now follows the GPS in real time and the map keeps it centred.
+- **Recenter button:** appears after panning the map and snaps back to the current position.
+- **Map zoom setting:** Wide, Normal or Close, in Settings. The default is closer than before.
+- **Dark map style** that matches the dashboard, with zoom buttons on the Maps screen.
+
+## Changed
+
+- The in-app map now uses Leaflet with OpenStreetMap and CARTO tiles instead of an embedded frame. If the map library can't load, the app shows a Show my location button instead.
+
+---
+
 # Drive v1.1.0
 
 ## New

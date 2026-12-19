@@ -11,13 +11,13 @@ A car dashboard app in the style of Android Auto. Big touch targets, a dark inte
 - **Nearby:** one-tap fuel, food, coffee and parking searches in Google Maps.
 - **Speed:** live speed and compass direction from GPS (km/h, or mph when °F is selected).
 - **Park my car:** save where you parked and get walking directions back to it.
-- **Maps:** a full-screen map panel. Destinations open as Google Maps directions.
+- **Live map:** a dark map that follows the GPS position in real time, with a Recenter button after panning and an adjustable zoom level. Destinations open as Google Maps directions.
 - **Places:** add and delete saved places, stored on the device.
 - **Music:** opens Spotify, Liked Songs and search.
 - **Weather:** current conditions and a 5-day forecast from the device location, with °C/°F.
 - **Settings:** driver name, temperature unit, 12/24 hour clock, startup sound, keep screen on, accent colour.
 - **Permissions:** buttons to allow location, microphone and notifications, plus an install button when the browser offers one.
-- **Responsive:** landscape uses a side rail, portrait uses a bottom bar. Fills the whole screen and respects notches and gesture bars.
+- **Responsive:** landscape uses a side rail, portrait uses a bottom bar. Fills the whole screen and respects notches and gesture bars. The whole interface scales to the screen size so Home, Maps, Music and Weather fit without scrolling.
 - **Offline shell:** a service worker caches the app so it opens without a connection. Weather still needs the internet.
 
 ## Project structure
@@ -54,7 +54,7 @@ Open the deployed URL in Chrome and choose **Add to Home Screen**. It launches f
 2. Go to [pwabuilder.com](https://www.pwabuilder.com), paste the URL and choose **Android**.
 3. Download the generated package and install the APK on the phone.
 
-When you update the app, bump the cache name in `sw.js` (for example `drive-v7` to `drive-v4`) so devices pick up the new version.
+When you update the app, bump the cache name in `sw.js` (for example `drive-v9` to `drive-v4`) so devices pick up the new version.
 
 ## Customising
 
@@ -75,7 +75,7 @@ If a permission was blocked, enable it in the phone's Settings under Apps, Drive
 
 ## Limitations
 
-- Google Maps and Spotify open in their own apps, because neither can be embedded. The Maps panel is a stylised backdrop, not a live map.
+- Google Maps and Spotify open in their own apps, because neither can be embedded. The in-app map uses [Leaflet](https://leafletjs.com) with OpenStreetMap and CARTO tiles, which need an internet connection. Swapping in the Google Maps JavaScript API would need an API key and a billing account.
 - Weather data comes from [Open-Meteo](https://open-meteo.com), which needs no API key.
 
 ## Roadmap
@@ -85,4 +85,4 @@ If a permission was blocked, enable it in the phone's Settings under Apps, Drive
 
 ## License
 
-its a Christmas present. idgaf.
+Add the license of your choice.
