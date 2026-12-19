@@ -5,7 +5,12 @@ A car dashboard app in the style of Android Auto. Big touch targets, a dark inte
 ## Features
 
 - **Startup sequence:** an animated ring and wordmark with a short synth chime, which can be switched off in Settings.
-- **Home:** navigation search, saved-place shortcuts, a Spotify card and a live weather card.
+- **Home:** a customisable card grid. Cards: Navigate, Saved places, Music, Weather, Nearby, Speed, Call and Park my car.
+- **Home screen editor:** switch cards on or off and reorder them. A space meter limits the screen to 6 spaces, and cards that no longer fit are locked until another is turned off.
+- **Phone:** favourite contacts with one-tap calling.
+- **Nearby:** one-tap fuel, food, coffee and parking searches in Google Maps.
+- **Speed:** live speed and compass direction from GPS (km/h, or mph when °F is selected).
+- **Park my car:** save where you parked and get walking directions back to it.
 - **Maps:** a full-screen map panel. Destinations open as Google Maps directions.
 - **Places:** add and delete saved places, stored on the device.
 - **Music:** opens Spotify, Liked Songs and search.
@@ -49,7 +54,7 @@ Open the deployed URL in Chrome and choose **Add to Home Screen**. It launches f
 2. Go to [pwabuilder.com](https://www.pwabuilder.com), paste the URL and choose **Android**.
 3. Download the generated package and install the APK on the phone.
 
-When you update the app, bump the cache name in `sw.js` (for example `drive-v5` to `drive-v4`) so devices pick up the new version.
+When you update the app, bump the cache name in `sw.js` (for example `drive-v7` to `drive-v4`) so devices pick up the new version.
 
 ## Customising
 
@@ -76,9 +81,8 @@ If a permission was blocked, enable it in the phone's Settings under Apps, Drive
 ## Roadmap
 
 - [ ] Voice assistant
-- [ ] Phone and messages shortcuts
 - [ ] Now-playing controls
 
 ## License
 
-Its a XMas Present. IDGAF.
+Add the license of your choice.
