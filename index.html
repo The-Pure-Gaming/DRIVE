@@ -1,0 +1,134 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Drive</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0e13"><link rel="manifest" href="manifest.json">
+<style>
+:root{--bg:#0a0e13;--s:#141a22;--s2:#1d2631;--t:#eef3f8;--m:#8a98a8;--a:#5aa9ff;--r:22px}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{position:fixed;inset:0;width:100%;height:100dvh;background:var(--bg);color:var(--t);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;user-select:none}
+button,input{font:inherit;color:inherit}
+#splash{position:fixed;inset:0;z-index:9;background:radial-gradient(ellipse at 50% 60%,#142033,#05080c);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .7s}
+#splash.out{opacity:0;pointer-events:none}
+#splash svg{width:150px;height:150px}
+.ring{fill:none;stroke:var(--a);stroke-width:5;stroke-linecap:round;stroke-dasharray:290;stroke-dashoffset:290}
+.arrow{fill:var(--t);opacity:0;transform-origin:50px 50px}
+.go .ring{animation:draw 1.4s .1s cubic-bezier(.6,0,.2,1) forwards}
+.go .arrow{animation:pop .6s 1.1s ease-out forwards}
+.go .word{animation:word 1.2s 1.2s ease-out forwards}
+.word{font-size:34px;font-weight:300;letter-spacing:.5em;margin-right:-.5em;opacity:0}
+#tap{font-size:20px;color:var(--m);padding:16px 34px;border:1px solid #2a3644;border-radius:40px;background:none}
+.go #tap{display:none}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+@keyframes word{from{opacity:0;letter-spacing:.9em}to{opacity:1;letter-spacing:.5em}}
+#app{width:100%;height:100dvh;display:grid;grid-template-columns:104px minmax(0,1fr);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+nav{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:16px 12px;background:#070a0e}
+nav button{background:none;border:0;border-radius:18px;height:76px;font-size:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--m)}
+nav button span{font-size:11px}
+nav button.on{background:var(--s2);color:var(--t)}
+main{display:flex;flex-direction:column;min-width:0;min-height:0;padding:26px 30px 30px;gap:20px}
+header{display:flex;align-items:baseline;gap:16px}
+#clock{font-size:34px;font-weight:300}#hi{color:var(--m);font-size:18px;flex:1}#date{color:var(--m);font-size:16px}
+.view{display:none;flex:1;min-height:0;gap:20px;overflow-y:auto;-webkit-overflow-scrolling:touch}.view.on{display:flex}
+.card{background:var(--s);border-radius:var(--r);padding:26px;display:flex;flex-direction:column;gap:16px;min-width:0;min-height:0}
+.col{display:flex;flex-direction:column;gap:20px;flex:1;min-width:0}
+h2{font-size:15px;font-weight:500;color:var(--m)}
+.big{font-size:44px;font-weight:300}
+.go-row{display:flex;gap:10px}
+input{flex:1;min-width:0;background:var(--s2);border:1px solid transparent;border-radius:16px;padding:16px 18px;font-size:19px;outline:0}
+input:focus{border-color:var(--a)}
+.btn{background:var(--a);color:#06101c;border:0;border-radius:16px;padding:0 24px;font-weight:600;font-size:18px;min-height:54px}
+.btn.g{background:var(--s2);color:var(--t)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:var(--s2);border:0;border-radius:30px;padding:14px 20px;font-size:17px}
+.map{flex:1;border-radius:16px;min-height:120px;background:#0f1822 repeating-linear-gradient(35deg,transparent 0 46px,#16222f 46px 49px),repeating-linear-gradient(-55deg,transparent 0 70px,#122030 70px 73px);position:relative;overflow:hidden}
+.map i{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px;border-radius:50%;background:var(--a);box-shadow:0 0 0 8px #5aa9ff33,0 0 30px var(--a)}
+.list{display:flex;flex-direction:column;gap:10px;overflow:auto}
+.row{display:flex;align-items:center;gap:12px;background:var(--s2);border-radius:18px;padding:8px 10px 8px 20px}
+.row b{display:block;font-weight:500;font-size:19px}.row small{color:var(--m)}
+.row .go1{flex:1;background:none;border:0;text-align:left;padding:12px 0}
+.row .x{background:none;border:0;color:var(--m);font-size:22px;width:48px;height:48px}
+.set{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0;font-size:19px}
+.sw{display:flex;gap:10px}.sw button{width:42px;height:42px;border-radius:50%;border:3px solid transparent}.sw button.on{border-color:var(--t)}
+.seg{display:flex;background:var(--s2);border-radius:14px;padding:4px}.seg button{background:none;border:0;padding:10px 18px;border-radius:11px;color:var(--m)}.seg button.on{background:var(--a);color:#06101c}
+.days{display:flex;gap:12px;overflow-x:auto}.day{min-width:76px}.day{flex:1;background:var(--s2);border-radius:18px;padding:14px 8px;text-align:center;display:flex;flex-direction:column;gap:6px}.day span{font-size:30px}
+@media(orientation:portrait),(max-width:700px){#app{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}nav{order:2;flex-direction:row;justify-content:space-around;padding:10px 12px calc(10px + 4px)}nav button{flex:1;height:72px;font-size:26px}main{padding:22px 22px 18px;gap:16px}.view.on{flex-direction:column}.view>.card,.view>.col{flex:none!important}.map{min-height:200px}.big{font-size:38px}#hi{font-size:16px}#date{display:none}}
+@media(orientation:landscape) and (max-height:520px){nav{gap:4px;padding:8px}nav button{height:58px;font-size:22px}main{padding:16px 22px 18px;gap:12px}.card{padding:18px;gap:12px}#clock{font-size:28px}.big{font-size:34px}}
+#v-maps .card{flex:1!important;gap:20px;padding:28px}#v-maps .map{flex:1;min-height:240px;border-radius:20px}#v-maps input{padding:20px 22px;font-size:21px}#v-maps .btn{min-height:64px;font-size:19px}#v-maps .go-row{flex-wrap:wrap}#v-maps .go-row input{flex:1 1 260px}
+.perm{display:flex;align-items:center;gap:14px;background:var(--s2);border-radius:18px;padding:14px 14px 14px 20px;margin-top:10px}.perm div{flex:1;min-width:0}.perm b{display:block;font-weight:500;font-size:19px}.perm small{color:var(--m);font-size:15px}.perm .btn{min-height:50px;font-size:16px;padding:0 20px}.perm .btn:disabled{background:none;color:#5fd4a6}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+</style></head><body>
+<div id="splash"><svg viewBox="0 0 100 100"><circle class="ring" cx="50" cy="50" r="46" transform="rotate(-90 50 50)"/><path class="arrow" d="M50 24 70 70 50 60 30 70Z"/></svg><div class="word">DRIVE</div><button id="tap">Tap to start</button></div>
+<div id="app"><nav id="nav"></nav><main>
+<header><div id="clock"></div><div id="hi"></div><div id="date"></div></header>
+<section class="view on" id="v-home">
+ <div class="card" style="flex:1.5"><h2>Navigate</h2><div class="map"><i></i></div>
+  <div class="go-row"><input id="q" placeholder="Where to?"><button class="btn" onclick="nav(q.value)">Go</button></div>
+  <div class="chips" id="homeChips"></div></div>
+ <div class="col"><div class="card" style="flex:1"><h2>Music</h2><div class="big" style="font-size:28px">Spotify</div><div class="go-row"><button class="btn" onclick="spot('')">Open</button><button class="btn g" onclick="spot('collection/tracks')">Liked songs</button></div></div>
+ <div class="card" style="flex:1" onclick="show('weather')"><h2>Weather</h2><div class="big" id="wNow">–</div><div id="wTxt" style="color:var(--m)">Loading…</div></div></div>
+</section>
+<section class="view" id="v-maps"><div class="card" style="flex:1"><h2>Google Maps</h2><div class="map"><i></i></div>
+ <div class="go-row"><input id="q2" placeholder="Search or enter destination"><button class="btn" onclick="nav(q2.value)">Navigate</button><button class="btn g" onclick="window.open('https://www.google.com/maps')">Open Maps</button></div></div></section>
+<section class="view" id="v-places"><div class="card" style="flex:1.3"><h2>Saved places</h2><div class="list" id="plist"></div></div>
+ <div class="card" style="flex:1"><h2>Add a place</h2><input id="pn" placeholder="Name (e.g. Grandma's)"><input id="pa" placeholder="Address"><button class="btn" onclick="addPlace()">Save place</button></div></section>
+<section class="view" id="v-music"><div class="card" style="flex:1;justify-content:center"><div class="big">Spotify</div><div class="go-row"><button class="btn" onclick="spot('')">Open Spotify</button><button class="btn g" onclick="spot('collection/tracks')">Liked songs</button><button class="btn g" onclick="spot('search')">Search</button></div></div></section>
+<section class="view" id="v-weather"><div class="card" style="flex:1"><h2 id="wPlace">Weather</h2><div class="big" id="wNow2" style="font-size:64px">–</div><div id="wTxt2" style="font-size:20px;color:var(--m)"></div><div class="days" id="days"></div></div></section>
+<section class="view" id="v-settings"><div class="card" style="flex:1;overflow:auto"><h2>Settings</h2>
+ <div class="set">Driver name<input id="sName" style="max-width:260px"></div>
+ <div class="set">Temperature<div class="seg" id="sUnit"><button data-v="C">°C</button><button data-v="F">°F</button></div></div>
+ <div class="set">Clock<div class="seg" id="sClock"><button data-v="12">12 hr</button><button data-v="24">24 hr</button></div></div>
+ <div class="set">Startup sound<div class="seg" id="sSnd"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
+ <div class="set">Keep screen on<div class="seg" id="sAwake"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
+ <div class="set">Accent colour<div class="sw" id="sAcc"></div></div><h2 style="margin-top:18px">Permissions</h2><div id="perms"></div></div></section>
+</main></div>
+<script>
+const $=id=>document.getElementById(id);
+const D={name:'Mom',unit:'C',clock:'12',snd:'1',awake:'0',acc:'#5aa9ff'};
+let S={...D},P=[{n:'Home',a:''},{n:'Work',a:''}];
+try{Object.assign(S,JSON.parse(localStorage.getItem('drv.s')||'{}'));P=JSON.parse(localStorage.getItem('drv.p')||'null')||P}catch(e){}
+const save=()=>{try{localStorage.setItem('drv.s',JSON.stringify(S));localStorage.setItem('drv.p',JSON.stringify(P))}catch(e){}};
+const V=[['home','🏠','Home'],['maps','🧭','Maps'],['places','📍','Places'],['music','🎧','Music'],['weather','⛅','Weather'],['settings','⚙️','Settings']];
+$('nav').innerHTML=V.map(v=>`<button data-v="${v[0]}"><div>${v[1]}</div><span>${v[2]}</span></button>`).join('');
+function show(v){document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id=='v-'+v));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v==v))}
+$('nav').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)};show('home');
+const nav=t=>{t=(t||'').trim();if(t)window.open('https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(t))};
+const spot=p=>window.open('https://open.spotify.com/'+p);
+function places(){const go=p=>nav(p.a||p.n);
+ $('homeChips').innerHTML=P.map((p,i)=>`<button class="chip" onclick="nav(P[${i}].a||P[${i}].n)">📍 ${esc(p.n)}</button>`).join('')||'<small style="color:var(--m)">No saved places yet</small>';
+ $('plist').innerHTML=P.map((p,i)=>`<div class="row"><button class="go1" onclick="nav(P[${i}].a||P[${i}].n)"><b>${esc(p.n)}</b><small>${esc(p.a||'Tap to search by name')}</small></button><button class="x" onclick="P.splice(${i},1);save();places()">✕</button></div>`).join('')}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function addPlace(){const n=$('pn').value.trim(),a=$('pa').value.trim();if(!n)return;P.push({n,a});$('pn').value=$('pa').value='';save();places()}
+function tick(){const d=new Date(),h12=S.clock=='12';$('clock').textContent=d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit',hour12:h12});$('date').textContent=d.toLocaleDateString([], {weekday:'long',month:'short',day:'numeric'});const h=d.getHours();$('hi').textContent=(h<12?'Good morning':h<18?'Good afternoon':'Good evening')+', '+S.name}
+setInterval(tick,15000);
+function seg(id,key,cb){const el=$(id);el.querySelectorAll('button').forEach(b=>{b.classList.toggle('on',S[key]==b.dataset.v);b.onclick=()=>{S[key]=b.dataset.v;save();seg(id,key,cb);cb&&cb()}})}
+function accent(){document.documentElement.style.setProperty('--a',S.acc)}
+function settings(){$('sName').value=S.name;$('sName').oninput=e=>{S.name=e.target.value||'Mom';save();tick()};
+ seg('sUnit','unit',weather);seg('sClock','clock',tick);seg('sSnd','snd');seg('sAwake','awake',wake);perms();
+ $('sAcc').innerHTML=['#5aa9ff','#ff8a5c','#f4c04e','#5fd4a6','#e58bd1'].map(c=>`<button style="background:${c}" class="${c==S.acc?'on':''}" onclick="S.acc='${c}';save();accent();settings()"></button>`).join('')}
+const WC=c=>c==0?['☀️','Clear']:c<3?['🌤️','Partly cloudy']:c==3?['☁️','Overcast']:c<50?['🌫️','Fog']:c<70?['🌧️','Rain']:c<80?['🌨️','Snow']:c<90?['🌦️','Showers']:['⛈️','Thunderstorms'];
+let W=null;
+function weather(){if(!W)return;const f=x=>Math.round(S.unit=='F'?x*9/5+32:x)+'°',[i,t]=WC(W.current.weather_code);
+ $('wNow').textContent=i+' '+f(W.current.temperature_2m);$('wTxt').textContent=t;$('wNow2').textContent=i+' '+f(W.current.temperature_2m);$('wTxt2').textContent=t+' · feels like '+f(W.current.apparent_temperature);
+ $('days').innerHTML=W.daily.time.slice(0,5).map((d,k)=>`<div class="day"><small style="color:var(--m)">${new Date(d+'T12:00').toLocaleDateString([], {weekday:'short'})}</small><span>${WC(W.daily.weather_code[k])[0]}</span><b>${f(W.daily.temperature_2m_max[k])}</b><small style="color:var(--m)">${f(W.daily.temperature_2m_min[k])}</small></div>`).join('')}
+function loadWeather(){if(!navigator.geolocation){$('wTxt').textContent='Location unavailable';return}
+ navigator.geolocation.getCurrentPosition(async p=>{try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${p.coords.latitude}&longitude=${p.coords.longitude}&current=temperature_2m,apparent_temperature,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto`);W=await r.json();weather()}catch(e){$('wTxt').textContent='Weather offline'}},()=>{$('wTxt').textContent='Allow location to see weather'},{timeout:10000})}
+let WL=null,IP=null;
+async function wake(){try{if(S.awake=='1'){if(!WL||WL.released)WL=await navigator.wakeLock.request('screen')}else if(WL){await WL.release();WL=null}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake()});
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();IP=e;perms()});
+async function pst(n){try{return(await navigator.permissions.query({name:n})).state}catch(e){return n=='notifications'&&window.Notification?({default:'prompt'}[Notification.permission]||Notification.permission):'prompt'}}
+const ask={location:()=>new Promise(res=>navigator.geolocation.getCurrentPosition(()=>{loadWeather();res()},res,{timeout:10000})),
+ microphone:()=>navigator.mediaDevices.getUserMedia({audio:true}).then(s=>s.getTracks().forEach(t=>t.stop())).catch(()=>{}),
+ notifications:()=>window.Notification?Notification.requestPermission():0};
+async function perms(){const L=[['location','📍 Location','Weather and your position on the map'],['microphone','🎙️ Microphone','For the voice assistant'],['notifications','🔔 Notifications','Reminders and alerts']];let o='';
+ for(const[k,t,d]of L){const s=await pst(k),ok=s=='granted',no=s=='denied';
+  o+=`<div class="perm"><div><b>${t}</b><small>${ok?'Allowed':no?'Blocked. Turn it on in your phone’s Settings, under Apps, Drive, Permissions':d}</small></div><button class="btn" ${ok?'disabled':''} onclick="ask.${k}().then(perms)">${ok?'✓ Allowed':no?'Try again':'Allow'}</button></div>`}
+ if(IP)o+=`<div class="perm"><div><b>📲 Install app</b><small>Add Drive to the home screen</small></div><button class="btn" onclick="IP.prompt();IP=null;perms()">Install</button></div>`;
+ $('perms').innerHTML=o}
+function chime(){try{const c=new (window.AudioContext||window.webkitAudioContext)(),m=c.createGain();m.gain.value=.5;m.connect(c.destination);
+ const n=(f,t,d,v)=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,c.currentTime+t);g.gain.linearRampToValueAtTime(v,c.currentTime+t+.04);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+t+d);o.connect(g);g.connect(m);o.start(c.currentTime+t);o.stop(c.currentTime+t+d+.1)};
+ n(392,0,.9,.12);n(587,.18,1,.12);n(784,.36,1.2,.12);[392,494,587,784].forEach(f=>n(f,1.2,1.5,.07));n(1175,1.2,1.4,.04)}catch(e){}}
+$('tap').onclick=()=>{$('splash').classList.add('go');if(S.snd=='1')chime();setTimeout(()=>$('splash').classList.add('out'),3400)};
+accent();wake();tick();places();settings();loadWeather();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
