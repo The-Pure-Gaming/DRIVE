@@ -81,4 +81,4 @@ If a permission was blocked, enable it in the phone's Settings under Apps, Drive
 
 ## License
 
-Add the license of your choice.
+Its a XMas Present. IDGAF.
